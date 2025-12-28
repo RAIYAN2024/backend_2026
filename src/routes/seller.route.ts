@@ -1,0 +1,11 @@
+import refreshController from "@/controllers/refresh.controller";
+import sellerController from "@/controllers/seller.controller";
+import { jwtMiddleware } from "@/middlewares/authMiddleware";
+import { Router } from "express";
+const router = Router();
+router.post("/signup", sellerController.createSeller);
+router.post("/login", sellerController.loginSeller);
+router.post("/logout", sellerController.logout);
+router.get("/me", jwtMiddleware, sellerController.Me);
+router.post("/refresh", refreshController.refresh);
+export default router;
